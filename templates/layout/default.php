@@ -34,6 +34,7 @@ $cakeDescription = 'CakePHP: the rapid development php framework';
     <?= $this->fetch('script') ?>
 </head>
 <body>
+    <?php if($isLoggedIn): ?>
     <nav class="top-nav">
         <div class="top-nav-title">
             <a href="<?= $this->Url->build('/') ?>"><span>Cake</span>PHP</a>
@@ -41,8 +42,12 @@ $cakeDescription = 'CakePHP: the rapid development php framework';
         <div class="top-nav-links">
             <a target="_blank" rel="noopener" href="https://book.cakephp.org/4/">Documentation</a>
             <a target="_blank" rel="noopener" href="https://api.cakephp.org/">API</a>
+            <?= $this->Html->link('Logout', ['controller' => 'Users', 'action' => 'logout']) ?>
         </div>
     </nav>
+    <?php else: ?>
+        Not Logged In
+    <?php endif; ?>
     <main class="main">
         <div class="container">
             <?= $this->Flash->render() ?>
