@@ -122,12 +122,29 @@ class UsersController extends AppController
     {
         $this->request->allowMethod(['get', 'post']);
         $result = $this->Authentication->getResult();
-        if ($result && $result->isValid()) {
-            return $this->redirect(['controller' => 'Users', 'action' => 'index']);
-        }
-        // display error if user submitted and authentication failed
-        if ($this->request->is('post') && !$result->isValid()) {
-            $this->Flash->error(__('Invalid username or password'));
+        
+        if ($this->request->is('post', 'get')) {
+            if ($result && $result->isValid()) {
+                $user = $this->Authentication->getIdentity();
+                $role = $user->get('role');
+                
+                switch ($role) {
+                    case 'superadmin':
+                        return $this->redirect(['controller' => 'Users', 'action' => 'index']);
+                    case 'branch_admin':
+                        return $this->redirect(['controller' => 'Branches', 'action' => 'index']);
+                    case 'loan_approver':
+                        return $this->redirect(['controller' => 'Loans', 'action' => 'index']);
+                    case 'customer':
+                        return $this->redirect(['prefix' => 'Customer', 'controller' => 'Dashboard', 'action' => 'index']);
+                    default:
+                        return $this->redirect(['controller' => 'Users', 'action' => 'login']);
+                }
+            } else {
+                // Debug the authentication result
+                debug($result);
+                $this->Flash->error(__('Invalid username or password, try again'));
+            }
         }
     }
 
