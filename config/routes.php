@@ -51,7 +51,7 @@ return function (RouteBuilder $routes): void {
 
     $routes->scope('/', function (RouteBuilder $builder): void {
         $builder->connect('/', ['controller' => 'Users', 'action' => 'index']);
-        $builder->connect('/login', ['controller' => 'Users', 'action' => 'login']);
+        $builder->connect('/users/login', ['controller' => 'Users', 'action' => 'login']);
         $builder->connect('/users/logout', ['controller' => 'Users', 'action' => 'logout']);
         $builder->fallbacks();
     });
@@ -60,6 +60,10 @@ return function (RouteBuilder $routes): void {
         $routes->connect('/', ['controller' => 'Users', 'action' => 'index']);
         $routes->connect('/customers', ['controller' => 'Users', 'action' => 'customers']);
         $routes->connect('/customers/add', ['controller' => 'Users', 'action' => 'addCustomer']);
+    });
+    $routes->prefix('customer', function (RouteBuilder $routes) {
+        $routes->connect('/', ['controller' => 'Dashboard', 'action' => 'index']);
+        $routes->fallbacks(DashedRoute::class);
     });
     /*
      * If you need a different set of middleware or none at all,
