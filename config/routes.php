@@ -65,6 +65,10 @@ return function (RouteBuilder $routes): void {
         $routes->connect('/', ['controller' => 'Dashboard', 'action' => 'index']);
         $routes->fallbacks(DashedRoute::class);
     });
+    $routes->prefix('Approver', function (RouteBuilder $routes) {
+        $routes->connect('/', ['controller' => 'Dashboard', 'action' => 'index']);
+        $routes->fallbacks(DashedRoute::class);
+    });
     /*
      * If you need a different set of middleware or none at all,
      * open new scope and define routes there.

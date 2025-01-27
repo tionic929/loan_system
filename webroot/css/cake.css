@@ -85,7 +85,7 @@ th {
 }
 .top-nav-title a {
     font-size: 2.4rem;
-    color: #d33c43;
+    color: #00b100;
 }
 .top-nav-title span {
     color: #404041;
@@ -221,4 +221,37 @@ th {
     .desc:after {
         content: " \2190";
     }
+}
+
+.footer-navbar {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #f1f1f1;
+    color: #363637;
+    text-align: center;
+    padding: 1rem 0;
+    border-top: 0.1px solid #36363754;;
+}
+
+.footer-navbar nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-navbar nav ul li {
+    display: inline;
+    margin: 0 1.5rem;
+}
+
+.footer-navbar nav ul li a {
+    color: #363637;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-navbar nav ul li a:hover {
+    transition: all 0.3s;
+    color: #e70000e3;
 }

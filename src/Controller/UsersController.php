@@ -134,7 +134,7 @@ class UsersController extends AppController
                     case 'branch_admin':
                         return $this->redirect(['controller' => 'Branches', 'action' => 'index']);
                     case 'loan_approver':
-                        return $this->redirect(['controller' => 'Loans', 'action' => 'index']);
+                        return $this->redirect(['prefix' => 'Approver','controller' => 'Dashboard', 'action' => 'index']);
                     case 'customer':
                         return $this->redirect(['prefix' => 'Customer', 'controller' => 'Dashboard', 'action' => 'index']);
                     default:
